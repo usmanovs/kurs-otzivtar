@@ -12,6 +12,7 @@ import { TikTokIcon } from './TikTokIcon';
 import { buildHeaderTags } from '../lib/headerTags';
 import { getUnusualActivity } from '../lib/unusualActivity';
 import { pluralForm } from '../lib/plural';
+import { TEACHER_COURSES } from '../data/teacherCourses';
 import {
   X,
   Star,
@@ -402,6 +403,7 @@ export const TeacherProfileBody: React.FC<TeacherProfileBodyProps> = ({
   };
 
   const unusualActivity = getUnusualActivity(teacher);
+  const courseInfo = TEACHER_COURSES[teacher.id];
 
   const getStatusLabel = (status: string) => {
     if (status === 'graduate') return 'Бүтүрүүчү';
@@ -436,6 +438,30 @@ export const TeacherProfileBody: React.FC<TeacherProfileBodyProps> = ({
             <div className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
               {teacher.bio}
             </div>
+          )}
+
+          {courseInfo && (
+            <section className="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-3.5 sm:p-5">
+              <h2 className="text-sm font-bold text-slate-900">{t.detailModal.coursesTitle}</h2>
+              <ul className="mt-3 space-y-3">
+                {courseInfo.courses[currentLang].map((course) => (
+                  <li key={course.url}>
+                    <a
+                      href={course.url}
+                      target="_blank"
+                      rel="noopener"
+                      className="text-sm font-semibold text-indigo-600 hover:underline"
+                    >
+                      {course.name}
+                    </a>
+                    <p className="mt-0.5 text-sm text-slate-600 leading-relaxed">{course.description}</p>
+                  </li>
+                ))}
+              </ul>
+              {courseInfo.note && (
+                <p className="mt-3 text-xs text-slate-500">{courseInfo.note[currentLang]}</p>
+              )}
+            </section>
           )}
 
           {/* Shown only for profiles flagged in lib/unusualActivity. Numbers are
